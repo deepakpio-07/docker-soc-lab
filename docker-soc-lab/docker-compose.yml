@@ -1,0 +1,21 @@
+services:
+  log_generator:
+    build: ./log_generator
+    volumes:
+      - logs:/logs
+
+  analyzer:
+    build: ./analyzer
+    volumes:
+      - logs:/logs
+    depends_on:
+      - log_generator
+
+  dashboard:
+    build: ./dashboard
+    depends_on:
+      - analyzer
+
+volumes:
+  logs:
+
